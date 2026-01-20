@@ -1,3 +1,9 @@
+import csv
+
+from pathlib import Path
+
+import datetime
+
 def top_days(n):
     """
     Returns the top days that vehicles were towed.
@@ -18,7 +24,29 @@ def top_days(n):
               ("05/11/2022", 39),
             ]
     """
+    
+    highest_days = {}
 
+    BASE_DIR = Path(__file__).parent
+    csv_path = BASE_DIR / "towing.csv"
+
+    with csv_path.open() as f:
+        reader = csv.reader(f)
+        for row in reader:
+            date = row[0]
+            if date in highest_days:
+                highest_days[date] += 1
+            else:
+                highest_days[date] = 1
+
+    highest_days_list = []
+
+    for date in highest_days:
+        highest_days_list.append((date, highest_days[date]))
+        
+    highest_days_list.sort(key=lambda item: item[1], reverse=True)
+
+    return highest_days_list[0:n]
 
 def day_summary():
     """
@@ -37,3 +65,27 @@ def day_summary():
               ("09/29/2022", 76),
             ]
     """
+    summary = {}
+
+    BASE_DIR = Path(__file__).parent
+    csv_path = BASE_DIR / "towing.csv"
+
+    with csv_path.open() as f:
+        reader = csv.reader(f)
+        next(reader)
+        for row in reader:
+            date = row[0]
+            if date in summary:
+                summary[date] += 1
+            else:
+                summary[date] = 1
+
+    summary_list = [ ]
+
+    for date in summary:
+        summary_list.append((date, summary[date]))
+
+    summary_list.sort(key=lambda item: datetime.datetime.strptime(item[0], "%m/%d/%Y"))
+
+    return summary_list
+    

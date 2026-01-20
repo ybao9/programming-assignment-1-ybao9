@@ -6,21 +6,52 @@ file2: 10 words, 1 unique
 total: 40 words, 12 unique
 """
 
+import string
 import sys
 
+def word_count(file):
+    with open(file,'r') as f:
+        content = f.read()
+        for p in string.punctuation:
+            content = content.replace(p, " ")
+        content = content.lower()
+        words = content.split()
+        total_words = len(words)
+    return total_words
+
+def unique_word_count(file):
+    with open(file,'r') as f:
+        content = f.read()
+        for p in string.punctuation:
+            content = content.replace(p, " ")
+        content = content.lower()
+        words = content.split()
+        unique_words = set(words)
+    return len(unique_words)
 
 def main():
-    # sys.argv is a list of strings
-    # sys.argv[0] is always the name of the program, so we typically skip it
-    # sys.argv[1:] are the arguments passed on the command line
-    #
-    # Suppose we run `python3 example.py a b c` in the terminal,
-    # then sys.argv = ["a", "b", "c"]
-    #
-    # TODO: delete this one line below once you add your implementation
-    print("sys.argv =", sys.argv[1:])
+    files = sys.argv[1:]
 
-    # COMPLETE THIS FUNCTION
+    total_words = 0
+    total_unique_words = set()
+
+    for file in files:
+        words = word_count(file)
+        unique = unique_word_count(file)
+
+        print(f"{file}: {words} words, {unique} unique")
+
+        total_words += words
+
+        with open(file, "r") as f:
+            content = f.read()
+            for p in string.punctuation:    
+                content = content.replace(p, " ")
+            content = content.lower()
+            words_list = content.split()
+            total_unique_words.update(words_list)
+        
+    print(f"total: {total_words} words, {len(total_unique_words)} unique")
 
 
 if __name__ == "__main__":
